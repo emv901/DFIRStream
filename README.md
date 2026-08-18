@@ -13,10 +13,10 @@ O DFIRStream redireciona o tráfego TCP do Discord através de um proxy seguro, 
 - Bypass de restrição de screen sharing do Discord no Brasil
 - Suporte a **Discord**, **Discord Canary** e **Discord PTB**
 - Interface gráfica minimalista com system tray
-- Todas as dependências embedadas em um único `.exe`
 - Instalador com atalho no Desktop, Menu Iniciar e iniciar com Windows
 - Split routing: TCP via proxy (geo-bypass), UDP direto (baixa latência)
 - Download automático do Tor na primeira execução (~22MB)
+- Verificação de integridade embutida (anti-tamper + self-hash CRC32)
 
 ## Requisitos
 
@@ -46,6 +46,25 @@ Se você tem um VPS próprio, pode usar como proxy para latência menor:
 ```
 DFIRStream.exe --proxy socks5://seu-vps:porta
 ```
+
+## Verificação de integridade
+
+Todos os binários oficiais possuem verificação de hash. Sempre compare o hash SHA-256 do arquivo que você baixou com os valores abaixo para garantir que não foi modificado.
+
+### v1.0
+
+| Arquivo | SHA-256 |
+|---------|---------|
+| `DFIRStream.exe` | `6600080C3C4C748380DED41E0A7EAA4F082FECD81A784935856A6B9A4F3D7BBC` |
+| `DFIRStream-Setup.exe` | `0E252A4C6839973E2A5BAC9597B3D8EF34AE67BA3F30ED388AF09A2ECEF2CF53` |
+
+**Como verificar (PowerShell):**
+```powershell
+Get-FileHash DFIRStream.exe -Algorithm SHA256
+Get-FileHash DFIRStream-Setup.exe -Algorithm SHA256
+```
+
+O próprio executável também possui verificação de integridade interna — se alguém modificar qualquer byte do binário, ele se recusa a executar.
 
 ## Aviso Legal
 
